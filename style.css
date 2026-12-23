@@ -82,6 +82,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   transition: color .4s;
 }
 .header.is-scrolled .nav__link { color: var(--c-brown); }
+.nav__link--ja { font-family: var(--f-ja); font-size: .85rem; letter-spacing: .08em; }
 .nav__link::after {
   content: "";
   position: absolute;
@@ -408,6 +409,85 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   50% { transform: translateY(-6px); }
 }
 
+/* ---------- Contact ---------- */
+.contact { background: var(--c-cream); }
+.contact__inner { max-width: 720px; }
+.contact__lead {
+  text-align: center;
+  font-size: .9rem;
+  color: var(--c-muted);
+  margin-bottom: 3rem;
+}
+.contact-form {
+  background: var(--c-bg);
+  border-radius: 8px;
+  padding: clamp(28px, 5vw, 56px);
+  box-shadow: 0 24px 50px -28px rgba(59, 42, 32, .35);
+}
+.form-field + .form-field { margin-top: 1.6rem; }
+.form-field label {
+  display: flex; align-items: center; gap: .7rem;
+  font-size: .9rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+.form-field__req {
+  font-size: .65rem;
+  font-weight: 400;
+  letter-spacing: .1em;
+  color: #fff;
+  background: var(--c-accent);
+  padding: .1em .7em;
+  border-radius: 2px;
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--c-text);
+  background: #fff;
+  border: 1px solid rgba(59, 42, 32, .2);
+  border-radius: 4px;
+  padding: .8em 1em;
+  transition: border-color .3s, box-shadow .3s;
+}
+.form-field textarea { resize: vertical; min-height: 10em; line-height: 1.8; }
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: rgba(125, 109, 97, .55); }
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--c-green);
+  box-shadow: 0 0 0 3px rgba(91, 107, 82, .18);
+}
+.form-field.is-error input,
+.form-field.is-error textarea {
+  border-color: #b04a3a;
+  background: #fdf6f4;
+}
+.form-field.is-error input:focus,
+.form-field.is-error textarea:focus { box-shadow: 0 0 0 3px rgba(176, 74, 58, .15); }
+.form-field__error {
+  font-size: .8rem;
+  color: #b04a3a;
+  margin-top: .4rem;
+  min-height: 1.4em;
+  line-height: 1.4;
+}
+.contact-form__submit { text-align: center; margin-top: 2rem; }
+
+/* 濃色背景のボタン（フォーム送信用） */
+.btn--dark {
+  background: var(--c-brown);
+  color: var(--c-bg);
+  border-color: var(--c-brown);
+  min-width: 14em;
+}
+.btn--dark::before { background: var(--c-bg); }
+.btn--dark:hover { color: var(--c-brown); }
+.btn--dark:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+
 /* ---------- Footer ---------- */
 .footer {
   background: var(--c-brown);
@@ -457,6 +537,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   .nav-open .logo { color: var(--c-brown); }
   .nav__list { flex-direction: column; text-align: center; gap: 2rem; }
   .nav__link, .header.is-scrolled .nav__link { color: var(--c-brown); font-size: 1.6rem; }
+  .nav__link--ja, .header.is-scrolled .nav__link--ja { font-size: 1.1rem; }
 
   .concept__inner,
   .access__inner { grid-template-columns: 1fr; }
