@@ -26,6 +26,7 @@
           <li><a href="#concept" class="nav__link">Concept</a></li>
           <li><a href="#menu" class="nav__link">Menu</a></li>
           <li><a href="#access" class="nav__link">Access</a></li>
+          <li><a href="#contact" class="nav__link nav__link--ja">お問い合わせ</a></li>
         </ul>
       </nav>
     </div>
@@ -206,6 +207,38 @@
             <text x="242" y="152" fill="#3b2a20" font-size="13" font-weight="600" text-anchor="middle">CAFÉ MORI</text>
           </svg>
         </div>
+      </div>
+    </section>
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner">
+        <p class="section__label section__label--center reveal">Contact</p>
+        <h2 class="section__title section__title--center reveal">お問い合わせ</h2>
+        <p class="contact__lead reveal">
+          ご予約・貸切のご相談、豆のご購入など、お気軽にお問い合わせください。<br>
+          内容を確認のうえ、2〜3 営業日以内にご返信いたします。
+        </p>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="contactName">お名前<span class="form-field__req">必須</span></label>
+            <input type="text" id="contactName" name="name" autocomplete="name" placeholder="森 太郎" aria-describedby="contactName-error">
+            <p class="form-field__error" id="contactName-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="contactEmail">メールアドレス<span class="form-field__req">必須</span></label>
+            <input type="email" id="contactEmail" name="email" autocomplete="email" inputmode="email" placeholder="example@cafemori.jp" aria-describedby="contactEmail-error">
+            <p class="form-field__error" id="contactEmail-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="contactMessage">お問い合わせ内容<span class="form-field__req">必須</span></label>
+            <textarea id="contactMessage" name="message" rows="6" placeholder="お問い合わせ内容をご記入ください" aria-describedby="contactMessage-error"></textarea>
+            <p class="form-field__error" id="contactMessage-error" aria-live="polite"></p>
+          </div>
+          <div class="contact-form__submit">
+            <button type="submit" class="btn btn--dark">送信する</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>

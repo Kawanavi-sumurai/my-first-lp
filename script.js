@@ -127,6 +127,54 @@
     });
   });
 
+  /* ---------- お問い合わせフォームのバリデーション ---------- */
+  const contactForm = document.getElementById('contactForm');
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // 各項目のチェック内容。エラーがあればメッセージを返し、なければ空文字を返す
+  const rules = {
+    name: (v) => (v ? '' : 'お名前を入力してください。'),
+    email: (v) => {
+      if (!v) return 'メールアドレスを入力してください。';
+      if (!EMAIL_PATTERN.test(v)) return 'メールアドレスの形式が正しくありません（例：example@cafemori.jp）。';
+      return '';
+    },
+    message: (v) => (v ? '' : 'お問い合わせ内容を入力してください。'),
+  };
+
+  const validateField = (field) => {
+    const message = rules[field.name](field.value.trim());
+    const wrapper = field.closest('.form-field');
+    wrapper.classList.toggle('is-error', Boolean(message));
+    wrapper.querySelector('.form-field__error').textContent = message;
+    field.setAttribute('aria-invalid', String(Boolean(message)));
+    return !message;
+  };
+
+  const fields = Object.keys(rules).map((name) => contactForm.elements[name]);
+
+  fields.forEach((field) => {
+    // 入力欄から離れたときにチェック
+    field.addEventListener('blur', () => validateField(field));
+    // 一度エラーになった欄は、入力のたびに再チェックしてすぐにエラーを消す
+    field.addEventListener('input', () => {
+      if (field.closest('.form-field').classList.contains('is-error')) validateField(field);
+    });
+  });
+
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const results = fields.map(validateField);
+    if (results.includes(false)) {
+      // 最初のエラー項目にフォーカス
+      fields[results.indexOf(false)].focus();
+      return;
+    }
+    alert('送信しました');
+    contactForm.reset();
+    fields.forEach((field) => field.removeAttribute('aria-invalid'));
+  });
+
   /* ---------- フッターの年 ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
