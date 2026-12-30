@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taro's Homepage | 山田 太郎の自己紹介</title>
+  <meta name="description" content="山田 太郎（仮）の自己紹介ページです。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ===== ヘッダー ===== -->
+    <header class="header">
+      <h1 class="header__title"><span class="header__star">★</span> Taro's Homepage <span class="header__star">★</span></h1>
+      <p class="header__sub">～ 山田 太郎の自己紹介ページへようこそ ～</p>
+      <nav class="nav" aria-label="ページ内メニュー">
+        <ul class="nav__list">
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#profile" class="nav__link">Profile</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#links" class="nav__link">Links</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ===== About ===== -->
+      <section class="box" id="about">
+        <h2 class="box__title">▶ About</h2>
+        <div class="box__body about">
+          <div class="about__avatar" aria-hidden="true">
+            <span class="about__face">(^_^)</span>
+          </div>
+          <div class="about__text">
+            <p class="about__name">山田 太郎 <span>Yamada Taro</span></p>
+            <p>
+              はじめまして！Web 制作を勉強中の山田です。
+              このページでは、わたしのことを少しだけ紹介しています。
+              ゆっくりしていってくださいね。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Profile ===== -->
+      <section class="box" id="profile">
+        <h2 class="box__title">▶ Profile</h2>
+        <div class="box__body">
+          <dl class="profile">
+            <div class="profile__row"><dt>名前</dt><dd>山田 太郎（やまだ たろう）</dd></div>
+            <div class="profile__row"><dt>出身</dt><dd>東京都</dd></div>
+            <div class="profile__row"><dt>職業</dt><dd>Web デザイナー見習い</dd></div>
+            <div class="profile__row"><dt>趣味</dt><dd>カフェめぐり、写真、ゲーム</dd></div>
+            <div class="profile__row"><dt>好きなもの</dt><dd>コーヒー、猫、古い Web サイト</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ===== Skills ===== -->
+      <section class="box" id="skills">
+        <h2 class="box__title">▶ Skills</h2>
+        <div class="box__body">
+          <ul class="skills">
+            <li class="skill">
+              <span class="skill__name">HTML</span>
+              <span class="skill__bar"><span class="skill__fill skill__fill--80"></span></span>
+              <span class="skill__level">80%</span>
+            </li>
+            <li class="skill">
+              <span class="skill__name">CSS</span>
+              <span class="skill__bar"><span class="skill__fill skill__fill--70"></span></span>
+              <span class="skill__level">70%</span>
+            </li>
+            <li class="skill">
+              <span class="skill__name">JavaScript</span>
+              <span class="skill__bar"><span class="skill__fill skill__fill--40"></span></span>
+              <span class="skill__level">40%</span>
+            </li>
+            <li class="skill">
+              <span class="skill__name">Photoshop</span>
+              <span class="skill__bar"><span class="skill__fill skill__fill--60"></span></span>
+              <span class="skill__level">60%</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== Links ===== -->
+      <section class="box" id="links">
+        <h2 class="box__title">▶ Links</h2>
+        <div class="box__body">
+          <p>リンク先は準備中です。</p>
+          <ul class="links">
+            <li><a href="#" class="aqua-btn">Blog</a></li>
+            <li><a href="#" class="aqua-btn">Gallery</a></li>
+            <li><a href="#" class="aqua-btn">Contact</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== フッター ===== -->
+    <footer class="footer">
+      <p class="footer__banner">Since 2026</p>
+      <p class="footer__copy">&copy; <span id="year"></span> Yamada Taro. All rights reserved.</p>
+      <a href="#about" class="footer__top">▲ ページの先頭へ</a>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
